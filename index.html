@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hash Generator — MD5, SHA-1, SHA-256 &amp; SHA-512 Online</title>
+<meta name="description" content="Generate MD5, SHA-1, SHA-256 and SHA-512 hashes of any text, instantly and locally in your browser. UTF-8 safe, nothing you type ever leaves the page.">
+<link rel="canonical" href="https://tagmachan.com/hash-generator.tagox">
+<style>
+  :root { --accent: #eab308; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #040404; color: #e6edf3;
+    font-family: 'Ubuntu Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  .sa-bar {
+    display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+    padding: 0.7rem 1rem; border-bottom: 1px solid #1e1e1e; background: #0b0e13;
+  }
+  .sa-bar .sa-title { font-weight: 700; color: #f0f0f0; display: flex; align-items: center; gap: 0.5rem; }
+  .sa-bar .sa-spacer { flex: 1; }
+  .sa-bar a.sa-demo {
+    text-decoration: none; font-size: 0.8rem; font-weight: 600;
+    border: 1px solid #30363d; border-radius: 6px; padding: 4px 12px; color: var(--accent);
+  }
+  .sa-bar a.sa-demo:hover { border-color: var(--accent); }
+  .sa-lang { display: flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; color: #8b949e; }
+  .sa-lang input { display: none; }
+  .sa-lang label { cursor: pointer; width: 40px; height: 20px; border-radius: 999px; background: #30363d; position: relative; transition: background 0.2s; }
+  .sa-lang label::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #e6edf3; transition: transform 0.2s; }
+  .sa-lang input:checked + label { background: var(--accent); }
+  .sa-lang input:checked + label::after { transform: translateX(20px); }
+  body:not(.lang-tr) .lang-tr { display: none !important; }
+  body.lang-tr .lang-en { display: none !important; }
+  .sa-foot { text-align: center; padding: 1.5rem 1rem 2rem; color: #555; font-size: 0.78rem; }
+  .sa-foot a { color: #8b949e; text-decoration: none; }
+  .sa-foot a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+  <div class="sa-bar">
+    <span class="sa-title">🔑 Hash Generator</span>
+    <span class="sa-spacer"></span>
+    <a class="sa-demo" href="https://tagmachan.com/hash-generator.tagox" target="_blank" rel="noopener"><span class="lang-en">Live version ↗</span><span class="lang-tr">Canlı sürüm ↗</span></a>
+    <span class="sa-lang">
+      <span>EN</span>
+      <input type="checkbox" id="lang-toggle-checkbox">
+      <label for="lang-toggle-checkbox" aria-label="Toggle language"></label>
+      <span>TR</span>
+    </span>
+  </div>
+
+  <main id="main">
+    <section class="section section-show" style="padding-top: 3rem; padding-bottom: 4rem;">
+      <div class="container">
+
+        <div style="text-align: center; margin-bottom: 2.5rem;">
+          <span style="display: inline-block; background: rgba(56,189,248,0.12); color: #38bdf8; border: 1px solid rgba(56,189,248,0.25); border-radius: 6px; padding: 4px 14px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1rem;" data-lang-tr="Araç">Tool</span>
+          <h1 style="font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; color: #f8f8f8; margin-bottom: 1rem; font-family: 'Ubuntu Mono', monospace;">Hash Generator</h1>
+          <p style="color: #a0a0a0; font-size: 1rem; max-width: 640px; margin: 0 auto;">
+            <span class="lang-en">MD5, SHA-1, SHA-256 and SHA-512 of any text, computed live as you type. Everything runs locally in your browser — nothing you type here ever leaves the page.</span><span class="lang-tr" style="display:none">Herhangi bir metnin MD5, SHA-1, SHA-256 ve SHA-512 hash'leri, siz yazdıkça anında hesaplanır. Her şey tarayıcınızda çalışır — buraya yazdığınız hiçbir şey sayfadan dışarı çıkmaz.</span>
+          </p>
+        </div>
+
+        <div class="edc-wrap">
+          <div class="edc-col" style="margin-bottom: 1.5rem;">
+            <label class="edc-label" data-lang-tr="Girdi metni">Input text</label>
+            <textarea id="hash-input" class="edc-input" spellcheck="false" placeholder="Hello, world!" data-lang-tr-placeholder="Merhaba dünya!"></textarea>
+          </div>
+
+          <div class="hash-list">
+            <div class="hash-row">
+              <div class="hash-name">MD5</div>
+              <input class="hash-val" data-algo="md5" readonly spellcheck="false" aria-label="MD5">
+              <button type="button" class="edc-copy" data-lang-tr="Kopyala">Copy</button>
+            </div>
+            <div class="hash-row">
+              <div class="hash-name">SHA-1</div>
+              <input class="hash-val" data-algo="SHA-1" readonly spellcheck="false" aria-label="SHA-1">
+              <button type="button" class="edc-copy" data-lang-tr="Kopyala">Copy</button>
+            </div>
+            <div class="hash-row">
+              <div class="hash-name">SHA-256</div>
+              <input class="hash-val" data-algo="SHA-256" readonly spellcheck="false" aria-label="SHA-256">
+              <button type="button" class="edc-copy" data-lang-tr="Kopyala">Copy</button>
+            </div>
+            <div class="hash-row">
+              <div class="hash-name">SHA-512</div>
+              <input class="hash-val" data-algo="SHA-512" readonly spellcheck="false" aria-label="SHA-512">
+              <button type="button" class="edc-copy" data-lang-tr="Kopyala">Copy</button>
+            </div>
+          </div>
+
+          <p class="edc-note">
+            <span class="lang-en">MD5 and SHA-1 are broken for security purposes (collisions are practical) — fine for checksums, never for passwords or signatures. Use SHA-256+ where integrity matters.</span><span class="lang-tr" style="display:none">MD5 ve SHA-1 güvenlik amacıyla kırılmıştır (çakışmalar pratik olarak üretilebilir) — sağlama (checksum) için uygundur, parola veya imza için asla. Bütünlük önemliyse SHA-256+ kullanın.</span>
+          </p>
+        </div>
+
+        <div class="edc-related">
+          <p style="color: #555; font-size: 0.82rem;" data-lang-tr="İlgili araçlar →">Related tools →</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 0.75rem;">
+            <a href="https://tagmachan.com/base64.tagox">Base64</a>
+            <a href="https://tagmachan.com/hex.tagox">Hex</a>
+            <a href="https://tagmachan.com/jwt-decoder.tagox">JWT Decoder</a>
+            <a href="https://tagmachan.com/tools.tagox">~/tools</a>
+          </div>
+        </div>
+
+      </div>
+      <div class="container">
+        
+        
+      </div>
+    </section>
+
+    <style>
+      .edc-wrap { max-width: 1000px; margin: 0 auto; }
+
+      .edc-modes { display: flex; gap: 0.4rem; margin-bottom: 1rem; }
+      .edc-mode {
+        background: #0d1117; border: 1px solid #30363d; color: #8b949e;
+        border-radius: 999px; padding: 5px 16px; font-size: 0.8rem; font-weight: 600;
+        cursor: pointer; font-family: inherit; transition: all 0.15s;
+      }
+      .edc-mode:hover { border-color: #58a6ff; color: #c9d1d9; }
+      .edc-mode.active { background: rgba(56,189,248,0.15); border-color: #38bdf8; color: #38bdf8; }
+
+      .edc-optrow { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+      .edc-optlabel { color: #8b949e; font-size: 0.76rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+      .edc-sep, .edc-format {
+        background: #0d1117; border: 1px solid #30363d; color: #e6edf3;
+        border-radius: 6px; padding: 6px 10px; font-family: 'Ubuntu Mono', monospace;
+        font-size: 0.82rem; outline: none; cursor: pointer;
+      }
+      .edc-sep:focus, .edc-format:focus { border-color: #38bdf8; }
+      .edc-check { color: #8b949e; font-size: 0.82rem; display: flex; align-items: center; gap: 0.4rem; cursor: pointer; }
+      .edc-check input { accent-color: #38bdf8; cursor: pointer; }
+
+      .edc-io { display: flex; gap: 1.25rem; }
+      .edc-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+      .edc-out-head { display: flex; align-items: center; justify-content: space-between; }
+      .edc-label { color: #8b949e; font-size: 0.76rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+      .edc-input, .edc-output {
+        background: #0d1117; border: 1px solid #30363d; color: #e6edf3;
+        border-radius: 8px; padding: 12px 14px; min-height: 220px;
+        font-family: 'Ubuntu Mono', monospace; font-size: 0.86rem; line-height: 1.5;
+        resize: vertical; outline: none; width: 100%; transition: border-color 0.15s;
+        word-break: break-all;
+      }
+      .edc-input:focus { border-color: #38bdf8; }
+      .edc-output { background: #0b0e13; color: #7ee787; }
+      .edc-copy {
+        background: #0d1117; border: 1px solid #30363d; color: #8b949e;
+        border-radius: 6px; padding: 3px 12px; font-size: 0.72rem; font-weight: 600;
+        cursor: pointer; font-family: inherit; transition: all 0.15s;
+      }
+      .edc-copy:hover { border-color: #38bdf8; color: #38bdf8; }
+      .edc-error { color: #f87171; font-size: 0.82rem; margin-top: 0.9rem; }
+      .edc-note { color: #666; font-size: 0.8rem; line-height: 1.5; margin: 1rem 0 0; }
+      .edc-note em { color: #999; font-style: normal; font-weight: 600; }
+
+      .edc-related { max-width: 1000px; margin: 3rem auto 0; text-align: center; }
+      .edc-related a {
+        color: #a0a0a0; font-size: 0.82rem; text-decoration: none;
+        border: 1px solid #2a2a2a; border-radius: 6px; padding: 5px 14px; transition: all 0.2s;
+      }
+      .edc-related a:hover { border-color: #38bdf8; color: #38bdf8; }
+
+      @media (max-width: 640px) {
+        .edc-io { flex-direction: column; }
+      }
+    </style>
+
+    <style>
+      .hash-list { display: flex; flex-direction: column; gap: 0.6rem; }
+      .hash-row { display: flex; align-items: center; gap: 0.75rem; }
+      .hash-name {
+        width: 78px; flex-shrink: 0; color: #38bdf8; font-weight: 700;
+        font-family: 'Ubuntu Mono', monospace; font-size: 0.82rem;
+      }
+      .hash-val {
+        flex: 1; min-width: 0; background: #0b0e13; border: 1px solid #30363d;
+        color: #7ee787; border-radius: 6px; padding: 9px 12px;
+        font-family: 'Ubuntu Mono', monospace; font-size: 0.82rem; outline: none;
+        text-overflow: ellipsis;
+      }
+      @media (max-width: 640px) {
+        .hash-row { flex-wrap: wrap; }
+        .hash-name { width: 100%; }
+        .hash-val { width: 100%; }
+      }
+    </style>
+    <script>
+    /**
+     * Hash Generator — MD5, SHA-1, SHA-256, SHA-512 of any text, computed locally.
+     * SHA-* use the WebCrypto SubtleCrypto API; MD5 is a compact public-domain
+     * implementation (Paul Johnston) since WebCrypto does not provide it.
+     */
+    (function () {
+      'use strict';
+
+      // ── MD5 (Paul Johnston, public domain) ─────────────────────────────
+      function safeAdd(x, y) { var lsw = (x & 0xFFFF) + (y & 0xFFFF); var msw = (x >> 16) + (y >> 16) + (lsw >> 16); return (msw << 16) | (lsw & 0xFFFF); }
+      function rol(n, c) { return (n << c) | (n >>> (32 - c)); }
+      function cmn(q, a, b, x, s, t) { return safeAdd(rol(safeAdd(safeAdd(a, q), safeAdd(x, t)), s), b); }
+      function ff(a, b, c, d, x, s, t) { return cmn((b & c) | (~b & d), a, b, x, s, t); }
+      function gg(a, b, c, d, x, s, t) { return cmn((b & d) | (c & ~d), a, b, x, s, t); }
+      function hh(a, b, c, d, x, s, t) { return cmn(b ^ c ^ d, a, b, x, s, t); }
+      function ii(a, b, c, d, x, s, t) { return cmn(c ^ (b | ~d), a, b, x, s, t); }
+      function coreMd5(x, len) {
+        x[len >> 5] |= 0x80 << (len % 32);
+        x[(((len + 64) >>> 9) << 4) + 14] = len;
+        var a = 1732584193, b = -271733879, c = -1732584194, d = 271733878;
+        for (var i = 0; i < x.length; i += 16) {
+          var oa = a, ob = b, oc = c, od = d;
+          a = ff(a, b, c, d, x[i], 7, -680876936); d = ff(d, a, b, c, x[i + 1], 12, -389564586); c = ff(c, d, a, b, x[i + 2], 17, 606105819); b = ff(b, c, d, a, x[i + 3], 22, -1044525330);
+          a = ff(a, b, c, d, x[i + 4], 7, -176418897); d = ff(d, a, b, c, x[i + 5], 12, 1200080426); c = ff(c, d, a, b, x[i + 6], 17, -1473231341); b = ff(b, c, d, a, x[i + 7], 22, -45705983);
+          a = ff(a, b, c, d, x[i + 8], 7, 1770035416); d = ff(d, a, b, c, x[i + 9], 12, -1958414417); c = ff(c, d, a, b, x[i + 10], 17, -42063); b = ff(b, c, d, a, x[i + 11], 22, -1990404162);
+          a = ff(a, b, c, d, x[i + 12], 7, 1804603682); d = ff(d, a, b, c, x[i + 13], 12, -40341101); c = ff(c, d, a, b, x[i + 14], 17, -1502002290); b = ff(b, c, d, a, x[i + 15], 22, 1236535329);
+          a = gg(a, b, c, d, x[i + 1], 5, -165796510); d = gg(d, a, b, c, x[i + 6], 9, -1069501632); c = gg(c, d, a, b, x[i + 11], 14, 643717713); b = gg(b, c, d, a, x[i], 20, -373897302);
+          a = gg(a, b, c, d, x[i + 5], 5, -701558691); d = gg(d, a, b, c, x[i + 10], 9, 38016083); c = gg(c, d, a, b, x[i + 15], 14, -660478335); b = gg(b, c, d, a, x[i + 4], 20, -405537848);
+          a = gg(a, b, c, d, x[i + 9], 5, 568446438); d = gg(d, a, b, c, x[i + 14], 9, -1019803690); c = gg(c, d, a, b, x[i + 3], 14, -187363961); b = gg(b, c, d, a, x[i + 8], 20, 1163531501);
+          a = gg(a, b, c, d, x[i + 13], 5, -1444681467); d = gg(d, a, b, c, x[i + 2], 9, -51403784); c = gg(c, d, a, b, x[i + 7], 14, 1735328473); b = gg(b, c, d, a, x[i + 12], 20, -1926607734);
+          a = hh(a, b, c, d, x[i + 5], 4, -378558); d = hh(d, a, b, c, x[i + 8], 11, -2022574463); c = hh(c, d, a, b, x[i + 11], 16, 1839030562); b = hh(b, c, d, a, x[i + 14], 23, -35309556);
+          a = hh(a, b, c, d, x[i + 1], 4, -1530992060); d = hh(d, a, b, c, x[i + 4], 11, 1272893353); c = hh(c, d, a, b, x[i + 7], 16, -155497632); b = hh(b, c, d, a, x[i + 10], 23, -1094730640);
+          a = hh(a, b, c, d, x[i + 13], 4, 681279174); d = hh(d, a, b, c, x[i], 11, -358537222); c = hh(c, d, a, b, x[i + 3], 16, -722521979); b = hh(b, c, d, a, x[i + 6], 23, 76029189);
+          a = hh(a, b, c, d, x[i + 9], 4, -640364487); d = hh(d, a, b, c, x[i + 12], 11, -421815835); c = hh(c, d, a, b, x[i + 15], 16, 530742520); b = hh(b, c, d, a, x[i + 2], 23, -995338651);
+          a = ii(a, b, c, d, x[i], 6, -198630844); d = ii(d, a, b, c, x[i + 7], 10, 1126891415); c = ii(c, d, a, b, x[i + 14], 15, -1416354905); b = ii(b, c, d, a, x[i + 5], 21, -57434055);
+          a = ii(a, b, c, d, x[i + 12], 6, 1700485571); d = ii(d, a, b, c, x[i + 3], 10, -1894986606); c = ii(c, d, a, b, x[i + 10], 15, -1051523); b = ii(b, c, d, a, x[i + 1], 21, -2054922799);
+          a = ii(a, b, c, d, x[i + 8], 6, 1873313359); d = ii(d, a, b, c, x[i + 15], 10, -30611744); c = ii(c, d, a, b, x[i + 6], 15, -1560198380); b = ii(b, c, d, a, x[i + 13], 21, 1309151649);
+          a = ii(a, b, c, d, x[i + 4], 6, -145523070); d = ii(d, a, b, c, x[i + 11], 10, -1120210379); c = ii(c, d, a, b, x[i + 2], 15, 718787259); b = ii(b, c, d, a, x[i + 9], 21, -343485551);
+          a = safeAdd(a, oa); b = safeAdd(b, ob); c = safeAdd(c, oc); d = safeAdd(d, od);
+        }
+        return [a, b, c, d];
+      }
+      function binlToHex(binarray) {
+        var hex = '0123456789abcdef', str = '';
+        for (var i = 0; i < binarray.length * 4; i++) {
+          str += hex.charAt((binarray[i >> 2] >> ((i % 4) * 8 + 4)) & 0xF) + hex.charAt((binarray[i >> 2] >> ((i % 4) * 8)) & 0xF);
+        }
+        return str;
+      }
+      function bytesToWords(bytes) {
+        var words = [];
+        for (var i = 0; i < bytes.length * 8; i += 8) words[i >> 5] |= (bytes[i / 8] & 0xff) << (i % 32);
+        return words;
+      }
+      function md5(bytes) { return binlToHex(coreMd5(bytesToWords(bytes), bytes.length * 8)); }
+
+      // ── SHA via WebCrypto ───────────────────────────────────────────────
+      function bufToHex(buf) {
+        var view = new Uint8Array(buf), out = '';
+        for (var i = 0; i < view.length; i++) out += (view[i] < 16 ? '0' : '') + view[i].toString(16);
+        return out;
+      }
+      function sha(algo, bytes) {
+        return crypto.subtle.digest(algo, bytes).then(bufToHex);
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        var input = document.getElementById('hash-input');
+        if (!input) return;
+        var rows = Array.prototype.slice.call(document.querySelectorAll('.hash-val'));
+
+        function run() {
+          var bytes = new TextEncoder().encode(input.value);
+          rows.forEach(function (el) {
+            var algo = el.getAttribute('data-algo');
+            if (algo === 'md5') { el.value = input.value ? md5(bytes) : ''; return; }
+            if (!input.value) { el.value = ''; return; }
+            sha(algo, bytes).then(function (h) { el.value = h; });
+          });
+        }
+
+        input.addEventListener('input', run);
+
+        Array.prototype.slice.call(document.querySelectorAll('.edc-copy')).forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var row = btn.closest('.hash-row');
+            var val = row ? row.querySelector('.hash-val') : null;
+            if (!val || !val.value) return;
+            navigator.clipboard.writeText(val.value).then(function () {
+              var old = btn.textContent;
+              btn.textContent = document.body.classList.contains('lang-tr') ? 'Kopyalandı ✓' : 'Copied ✓';
+              setTimeout(function () { btn.textContent = old; }, 1400);
+            });
+          });
+        });
+
+        run();
+      });
+    })();
+
+    </script>
+  </main>
+
+  <div class="sa-foot">
+    <span class="lang-en">A free, browser-local tool by</span><span class="lang-tr">Ücretsiz, tarayıcıda çalışan bir araç —</span>
+    <a href="https://tagmachan.com/hash-generator.tagox" target="_blank" rel="noopener">tagmachan.com</a> ·
+    <span class="lang-en">nothing you type ever leaves this page.</span><span class="lang-tr">yazdığınız hiçbir şey bu sayfadan çıkmaz.</span>
+  </div>
+
+  <script>
+    // Minimal standalone EN/TR toggle mirroring the site's data-lang-tr contract.
+    (function () {
+      var cb = document.getElementById('lang-toggle-checkbox');
+      function apply(tr) {
+        document.body.classList.toggle('lang-tr', tr);
+        document.querySelectorAll('[data-lang-tr]').forEach(function (el) {
+          if (el.getAttribute('data-lang-en-orig') === null || el.getAttribute('data-lang-en-orig') === undefined) {
+            el.setAttribute('data-lang-en-orig', el.innerHTML);
+          }
+          el.innerHTML = tr ? el.getAttribute('data-lang-tr') : el.getAttribute('data-lang-en-orig');
+        });
+        document.querySelectorAll('[data-lang-tr-placeholder]').forEach(function (el) {
+          if (!el.getAttribute('data-lang-en-ph')) el.setAttribute('data-lang-en-ph', el.getAttribute('placeholder') || '');
+          el.setAttribute('placeholder', tr ? el.getAttribute('data-lang-tr-placeholder') : el.getAttribute('data-lang-en-ph'));
+        });
+      }
+      cb.addEventListener('change', function () { apply(cb.checked); });
+    })();
+  </script>
+</body>
+</html>
